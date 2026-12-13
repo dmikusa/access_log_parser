@@ -43,7 +43,7 @@ jobs:
           key: ${{ runner.os }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
       - uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
         with:
-          toolchain: 1.99.0
+          toolchain: 1.100.1
           components: clippy, rustfmt
       - run: cargo check
       - run: cargo fmt --all -- --check
@@ -76,7 +76,7 @@ jobs:
           key: ${{ runner.os }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
       - uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
         with:
-          toolchain: 1.99.0
+          toolchain: 1.100.1
       - run: cargo test
 
   zizmor:
