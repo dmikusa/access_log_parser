@@ -139,7 +139,7 @@ pub enum AccessLogError {
     ParseError { msg: String },
 }
 
-pub fn parse(log_type: LogType, line: &str) -> Result<LogEntry, AccessLogError> {
+pub fn parse(log_type: LogType, line: &str) -> Result<LogEntry<'_>, AccessLogError> {
     Ok(match log_type {
         LogType::CommonLog => LogEntry::CommonLog(
             compound::common_log::<VerboseError<&str>>(line)
