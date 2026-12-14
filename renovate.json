@@ -1,22 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
-  "minimumReleaseAge": "7 days",
+  "minimumReleaseAge": "3 days",
   "labels": ["dependencies"],
   "dependencyDashboard": {
     "enabled": true
   },
-  "enabledManagers": ["cargo", "github-actions", "custom.regex"],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "fileMatch": ["^\\.github/workflows/.*\\.ya?ml$"],
-      "matchStrings": ["toolchain:\\s*(?<currentValue>1\\.\\d+\\.\\d+)"],
-      "datasourceTemplate": "github-tags",
-      "depNameTemplate": "rust-lang/rust",
-      "versioningTemplate": "semver"
-    }
-  ],
+  "enabledManagers": ["cargo", "github-actions"],
   "packageRules": [
     {
       "matchManagers": ["cargo"],
@@ -46,7 +36,13 @@
     {
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["dtolnay/rust-toolchain"],
-      "enabled": false
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAge": "0 days",
+      "dependencyDashboardApproval": false,
+      "automerge": false,
+      "prBodyNotes": [
+        "> [!WARNING]\n> **No cooldown period.** Digest updates for `dtolnay/rust-toolchain` bypass `minimumReleaseAge`, so review the upstream action changes before merging."
+      ]
     }
   ]
 }
